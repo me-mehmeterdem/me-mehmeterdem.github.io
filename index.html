@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Mehmet Erdem — Digital Card &amp; Selected Systems</title>
+  <meta name="description" content="Mehmet Erdem — AI workspaces, classical reference libraries, interactive learning portals, and web engineering via Now is Media." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="me" href="https://mehmeterdem.tr" />
+  <link rel="me" href="https://github.com/me-mehmeterdem" />
+  <link rel="me" href="https://www.linkedin.com/in/mehmet-erdemm/" />
+  <link rel="me" href="https://www.instagram.com/mehmeterdemme" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="Mehmet Erdem — Digital Card" />
+  <meta property="og:description" content="AI platforms, classical digital libraries, interactive learning tools, and Now is Media." />
+  <meta property="og:url" content="https://mehmeterdem.me/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Mehmet Erdem",
+    "url": "https://mehmeterdem.tr",
+    "email": "mailto:me@mehmeterdem.tr",
+    "jobTitle": "Digital Systems Architect & Founder",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Now is Media",
+      "url": "https://nowismedia.com"
+    },
+    "sameAs": [
+      "https://mehmeterdem.tr",
+      "https://github.com/me-mehmeterdem",
+      "https://www.linkedin.com/in/mehmet-erdemm/",
+      "https://www.instagram.com/mehmeterdemme"
+    ]
+  }
+  </script>
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('me_card_theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.setAttribute('content', savedTheme);
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    @font-face {
+      font-family: "Plus Jakarta Sans";
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+      src: url("/fonts/plus-jakarta-sans-latin-ext.woff2") format("woff2");
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: "Plus Jakarta Sans";
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+      src: url("/fonts/plus-jakarta-sans-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: "JakartaFallback";
+      src: local("Helvetica Neue"), local("Arial");
+      size-adjust: 103.5%;
+      ascent-override: 95%;
+      descent-override: 25%;
+      line-gap-override: 0%;
+    }
+
+    :root {
+      color-scheme: light;
+      --bg-canvas: #f6f5f0;
+      --bg-surface: #ffffff;
+      --bg-subtle: #eceae2;
+      --ink-primary: #121316;
+      --ink-secondary: #444854;
+      --ink-muted: #595d69;
+      --line-subtle: rgba(18, 19, 22, 0.09);
+      --line-strong: rgba(18, 19, 22, 0.2);
+      --accent-warm: #a44615;
+      --accent-emerald: #16694a;
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --font-sans: "Plus Jakarta Sans", "JakartaFallback", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg-canvas: #101114;
+        --bg-surface: #17191d;
+        --bg-subtle: #1c1f25;
+        --ink-primary: #f3f2ed;
+        --ink-secondary: #b0b4c0;
+        --ink-muted: #8d92a0;
+        --line-subtle: rgba(243, 242, 237, 0.1);
+        --line-strong: rgba(243, 242, 237, 0.22);
+        --accent-warm: #e28d58;
+        --accent-emerald: #4ec698;
+        --glass-bg: rgba(23, 25, 29, 0.78);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-canvas: #101114;
+      --bg-surface: #17191d;
+      --bg-subtle: #1c1f25;
+      --ink-primary: #f3f2ed;
+      --ink-secondary: #b0b4c0;
+      --ink-muted: #8d92a0;
+      --line-subtle: rgba(243, 242, 237, 0.1);
+      --line-strong: rgba(243, 242, 237, 0.22);
+      --accent-warm: #e28d58;
+      --accent-emerald: #4ec698;
+      --glass-bg: rgba(23, 25, 29, 0.78);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    /* Top Bar — Architectural Paper & Ink Capsule */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line-subtle);
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding-left: 4px;
+    }
+
+    .brand svg {
+      height: 20px;
+      width: auto;
+      display: block;
+    }
+
+    .brand-domain {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink-secondary);
+    }
+
+    .controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1px solid var(--line-subtle);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--line-strong);
+      transform: translateY(-1px);
+    }
+
+    .pill-btn:focus-visible,
+    .action-primary:focus-visible,
+    .action-secondary:focus-visible,
+    .card-link:focus-visible,
+    .channel:focus-visible {
+      outline: 2px solid var(--accent-warm);
+      outline-offset: 2px;
+    }
+
+    /* Hero / Identity Card */
+    .hero {
+      padding: 32px 28px;
+      border-radius: 24px;
+      border: 1px solid var(--line-subtle);
+      background: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-warm);
+    }
+
+    .kicker-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      flex-shrink: 0;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 5vw, 40px);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--ink-primary);
+    }
+
+    .lead {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+      max-width: 62ch;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 6px;
+    }
+
+    .action-primary,
+    .action-secondary {
+      height: 42px;
+      padding: 0 18px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+    }
+
+    .action-primary {
+      border: 1px solid var(--ink-primary);
+      background: var(--ink-primary);
+      color: var(--bg-canvas);
+    }
+
+    .action-primary:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+
+    .action-secondary {
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--ink-primary);
+    }
+
+    .action-secondary:hover {
+      background: var(--bg-subtle);
+      transform: translateY(-1px);
+    }
+
+    /* Section Header */
+    .section {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 4px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .section-more {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-warm);
+    }
+
+    .section-more:hover {
+      text-decoration: underline;
+    }
+
+    /* Selected Systems Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .card-link {
+      padding: 20px;
+      border-radius: 18px;
+      border: 1px solid var(--line-subtle);
+      background: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .card-link:hover {
+      border-color: var(--line-strong);
+      transform: translateY(-2px);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--accent-warm);
+    }
+
+    .card-arrow {
+      font-size: 14px;
+      color: var(--ink-muted);
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+
+    .card-link:hover .card-arrow {
+      transform: translate(2px, -2px);
+      color: var(--ink-primary);
+    }
+
+    .card-title {
+      margin: 4px 0 6px;
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+
+    .card-desc {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+    }
+
+    .card-host {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .card-wide {
+      grid-column: 1 / -1;
+      background: var(--bg-subtle);
+    }
+
+    /* Channels */
+    .channels {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .channel {
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--line-subtle);
+      background: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .channel:hover {
+      border-color: var(--line-strong);
+      transform: translateY(-1px);
+    }
+
+    .channel-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .channel-handle {
+      font-size: 12px;
+      color: var(--ink-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Footer */
+    .footer {
+      padding-top: 12px;
+      border-top: 1px solid var(--line-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .footer a {
+      color: var(--ink-secondary);
+      font-weight: 600;
+    }
+
+    .footer a:hover {
+      color: var(--ink-primary);
+    }
+
+    @media (max-width: 680px) {
+      .shell {
+        padding: 18px 14px 48px;
+        gap: 28px;
+      }
+      .hero {
+        padding: 24px 20px;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .channels {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="https://mehmeterdem.tr" aria-label="Mehmet Erdem">
+        <svg viewBox="0 0 74 44" fill="none" aria-hidden="true">
+          <path d="M6 36V8H12.5L24 22.5L35.5 8H42V36H36V17.2L24 31.8L12 17.2V36H6Z" fill="currentColor" />
+          <rect x="48" y="8" width="20" height="5.2" fill="currentColor" />
+          <rect x="48" y="19.4" width="15.5" height="5.2" fill="var(--accent-warm)" />
+          <rect x="48" y="30.8" width="20" height="5.2" fill="currentColor" />
+        </svg>
+        <span class="brand-domain">mehmeterdem.me</span>
+      </a>
+      <div class="controls">
+        <button type="button" class="pill-btn" id="langToggle" aria-label="Switch language">TR</button>
+        <button type="button" class="pill-btn" id="themeToggle" aria-label="Toggle theme">
+          <span id="themeIcon" aria-hidden="true">◐</span>
+        </button>
+      </div>
+    </header>
+
+    <main style="display: flex; flex-direction: column; gap: 36px;">
+      <section class="hero">
+        <div class="kicker">
+          <span class="kicker-dot" aria-hidden="true"></span>
+          <span data-i18n="kicker">Digital Systems &amp; Now is Media</span>
+        </div>
+        <h1>Mehmet Erdem</h1>
+        <p class="lead" data-i18n="lead">
+          I build AI workspaces, classical reference libraries, interactive learning portals, and brand web systems at Now is Media.
+        </p>
+        <div class="meta-row">
+          <span data-i18n="location">Gaziantep, Türkiye</span>
+          <span>·</span>
+          <a href="mailto:me@mehmeterdem.tr">me@mehmeterdem.tr</a>
+        </div>
+        <div class="actions">
+          <a class="action-primary" id="mainSiteLink" href="https://mehmeterdem.tr/en" data-i18n="primaryCta">Visit mehmeterdem.tr ↗</a>
+          <button type="button" class="action-secondary" id="saveContactBtn" data-i18n="saveCard">Save Contact (.vcf)</button>
+          <a class="action-secondary" href="mailto:me@mehmeterdem.tr" data-i18n="emailCta">Send Email</a>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="projects-heading">
+        <div class="section-head">
+          <h2 class="section-title" id="projects-heading" data-i18n="projectsHeading">Selected Systems</h2>
+          <a class="section-more" id="allProjectsLink" href="https://mehmeterdem.tr/en/projects" data-i18n="allProjects">Full archive →</a>
+        </div>
+        <div class="grid">
+          <a class="card-link" href="https://ai.mehmeterdem.tr" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="card-top">
+                <span class="card-tag" data-i18n="p1Tag">AI Workspace</span>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+              <h3 class="card-title">ME/AI</h3>
+              <p class="card-desc" data-i18n="p1Desc">Multi-model workspace uniting chat, PDF and document analysis, and image creation in one calm interface.</p>
+            </div>
+            <span class="card-host">ai.mehmeterdem.tr</span>
+          </a>
+
+          <a class="card-link" href="https://ai.mehmeterdem.tr/sources" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="card-top">
+                <span class="card-tag" data-i18n="p2Tag">Digital Library &amp; MCP</span>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+              <h3 class="card-title" data-i18n="p2Title">Classical Sources Library</h3>
+              <p class="card-desc" data-i18n="p2Desc">Semantic search, bilingual Arabic and Turkish reading, ISNAD citations, and open MCP access for external AI clients.</p>
+            </div>
+            <span class="card-host">ai.mehmeterdem.tr/sources</span>
+          </a>
+
+          <a class="card-link" href="https://one.nowismedia.net" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="card-top">
+                <span class="card-tag" data-i18n="p3Tag">Operations Console</span>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+              <h3 class="card-title">NowOne</h3>
+              <p class="card-desc" data-i18n="p3Desc">Domain tracking, live server monitoring, and client infrastructure operations in a single console.</p>
+            </div>
+            <span class="card-host">one.nowismedia.net</span>
+          </a>
+
+          <a class="card-link" href="https://icerik.mehmeterdem.tr" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="card-top">
+                <span class="card-tag" data-i18n="p4Tag">EdTech &amp; SCORM</span>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+              <h3 class="card-title" data-i18n="p4Title">Interactive Learning Systems</h3>
+              <p class="card-desc" data-i18n="p4Desc">SCORM-compliant HTML5 learning modules and editorial review portals built from printed curricula.</p>
+            </div>
+            <span class="card-host">icerik.mehmeterdem.tr</span>
+          </a>
+
+          <a class="card-link card-wide" href="https://nowismedia.com" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="card-top">
+                <span class="card-tag" data-i18n="p5Tag">Agency &amp; Studio</span>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </div>
+              <h3 class="card-title">Now is Media</h3>
+              <p class="card-desc" data-i18n="p5Desc">Brand strategy, visual identity, custom web engineering, and digital production studio.</p>
+            </div>
+            <span class="card-host">nowismedia.com</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="channels-heading">
+        <div class="section-head">
+          <h2 class="section-title" id="channels-heading" data-i18n="channelsHeading">Direct Channels</h2>
+        </div>
+        <div class="channels">
+          <a class="channel" href="https://www.linkedin.com/in/mehmet-erdemm/" target="_blank" rel="noopener noreferrer">
+            <span class="channel-label">LinkedIn</span>
+            <span class="channel-handle">/in/mehmet-erdemm</span>
+          </a>
+          <a class="channel" href="https://github.com/me-mehmeterdem" target="_blank" rel="noopener noreferrer">
+            <span class="channel-label">GitHub</span>
+            <span class="channel-handle">@me-mehmeterdem</span>
+          </a>
+          <a class="channel" href="https://www.instagram.com/mehmeterdemme" target="_blank" rel="noopener noreferrer">
+            <span class="channel-label">Instagram</span>
+            <span class="channel-handle">@mehmeterdemme</span>
+          </a>
+          <a class="channel" href="mailto:me@mehmeterdem.tr">
+            <span class="channel-label" data-i18n="emailLabel">Email</span>
+            <span class="channel-handle">me@mehmeterdem.tr</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span data-i18n="footerNote">Architectural Paper &amp; Ink · Personal card for mehmeterdem.tr</span>
+      <a id="footerSiteLink" href="https://mehmeterdem.tr/en" data-i18n="footerLink">Full website &amp; essays →</a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var COPY = {
+        en: {
+          title: 'Mehmet Erdem — Digital Card & Selected Systems',
+          kicker: 'Digital Systems & Now is Media',
+          lead: 'I build AI workspaces, classical reference libraries, interactive learning portals, and brand web systems at Now is Media.',
+          location: 'Gaziantep, Türkiye',
+          primaryCta: 'Visit mehmeterdem.tr ↗',
+          saveCard: 'Save Contact (.vcf)',
+          emailCta: 'Send Email',
+          projectsHeading: 'Selected Systems',
+          allProjects: 'Full archive →',
+          p1Tag: 'AI Workspace',
+          p1Desc: 'Multi-model workspace uniting chat, PDF and document analysis, and image creation in one calm interface.',
+          p2Tag: 'Digital Library & MCP',
+          p2Title: 'Classical Sources Library',
+          p2Desc: 'Semantic search, bilingual Arabic and Turkish reading, ISNAD citations, and open MCP access for external AI clients.',
+          p3Tag: 'Operations Console',
+          p3Desc: 'Domain tracking, live server monitoring, and client infrastructure operations in a single console.',
+          p4Tag: 'EdTech & SCORM',
+          p4Title: 'Interactive Learning Systems',
+          p4Desc: 'SCORM-compliant HTML5 learning modules and editorial review portals built from printed curricula.',
+          p5Tag: 'Agency & Studio',
+          p5Desc: 'Brand strategy, visual identity, custom web engineering, and digital production studio.',
+          channelsHeading: 'Direct Channels',
+          emailLabel: 'Email',
+          footerNote: 'Digital card for mehmeterdem.tr',
+          footerLink: 'Full website & essays →',
+          switchTo: 'TR',
+          mainSiteHref: 'https://mehmeterdem.tr/en',
+          allProjectsHref: 'https://mehmeterdem.tr/en/projects'
+        },
+        tr: {
+          title: 'Mehmet Erdem — Dijital Kartvizit ve Projeler',
+          kicker: 'Dijital Sistemler ve Now is Media',
+          lead: 'Yapay zekâ çalışma alanları, klasik kaynak kütüphaneleri, etkileşimli öğrenme portalları ve Now is Media bünyesinde kurumsal web sistemleri geliştiriyorum.',
+          location: 'Gaziantep, Türkiye',
+          primaryCta: 'mehmeterdem.tr sitesine git ↗',
+          saveCard: 'Rehbere Kaydet (.vcf)',
+          emailCta: 'E-posta Gönder',
+          projectsHeading: 'Seçili Projeler',
+          allProjects: 'Tüm projeler →',
+          p1Tag: 'Yapay Zekâ Çalışma Alanı',
+          p1Desc: 'Sohbet, PDF ve belge çözümleme ile görsel üretimini tek ve sade bir arayüzde birleştirir.',
+          p2Tag: 'Dijital Kütüphane ve MCP',
+          p2Title: 'Klasik Kaynaklar Kütüphanesi',
+          p2Desc: 'Klasik eserlerde anlam odaklı arama, Arapça ve Türkçe paralel okuma, İSNAD atıf üretimi ve harici yapay zekâlar için MCP erişimi.',
+          p3Tag: 'Operasyon Paneli',
+          p3Desc: 'Alan adı takibi, canlı sunucu izleme ve müşteri altyapı operasyonlarını tek ekranda toplar.',
+          p4Tag: 'Eğitim Teknolojileri ve SCORM',
+          p4Title: 'E-İçerik ve Öğrenme Sistemleri',
+          p4Desc: 'Basılı eğitim materyallerini SCORM uyumlu HTML5 modüllerine ve ekip inceleme akışına dönüştürür.',
+          p5Tag: 'Ajans ve Stüdyo',
+          p5Desc: 'Marka stratejisi, kurumsal kimlik, özel web mühendisliği ve dijital üretim stüdyosu.',
+          channelsHeading: 'Doğrudan Kanallar',
+          emailLabel: 'E-posta',
+          footerNote: 'mehmeterdem.tr dijital kartviziti',
+          footerLink: 'Ana site ve yazılar →',
+          switchTo: 'EN',
+          mainSiteHref: 'https://mehmeterdem.tr',
+          allProjectsHref: 'https://mehmeterdem.tr/projeler'
+        }
+      };
+
+      var params = new URLSearchParams(window.location.search);
+      var initialLang = params.get('lang');
+      if (initialLang !== 'tr' && initialLang !== 'en') {
+        try {
+          var stored = localStorage.getItem('me_card_lang');
+          if (stored === 'tr' || stored === 'en') initialLang = stored;
+        } catch (e) {}
+      }
+      if (initialLang !== 'tr' && initialLang !== 'en') {
+        initialLang = 'en';
+      }
+
+      var currentLang = initialLang;
+      var langToggle = document.getElementById('langToggle');
+      var mainSiteLink = document.getElementById('mainSiteLink');
+      var allProjectsLink = document.getElementById('allProjectsLink');
+      var footerSiteLink = document.getElementById('footerSiteLink');
+
+      function applyLang(lang) {
+        currentLang = lang;
+        var dict = COPY[lang];
+        document.documentElement.lang = lang;
+        document.title = dict.title;
+        var nodes = document.querySelectorAll('[data-i18n]');
+        for (var i = 0; i < nodes.length; i++) {
+          var key = nodes[i].getAttribute('data-i18n');
+          if (dict[key]) nodes[i].textContent = dict[key];
+        }
+        langToggle.textContent = dict.switchTo;
+        mainSiteLink.href = dict.mainSiteHref;
+        allProjectsLink.href = dict.allProjectsHref;
+        footerSiteLink.href = dict.mainSiteHref;
+        try {
+          localStorage.setItem('me_card_lang', lang);
+        } catch (e) {}
+      }
+
+      langToggle.addEventListener('click', function () {
+        applyLang(currentLang === 'en' ? 'tr' : 'en');
+      });
+
+      var themeToggle = document.getElementById('themeToggle');
+      function isDarkActive() {
+        var explicit = document.documentElement.dataset.theme;
+        if (explicit === 'dark') return true;
+        if (explicit === 'light') return false;
+        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      }
+
+      themeToggle.addEventListener('click', function () {
+        var next = isDarkActive() ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) meta.setAttribute('content', next);
+        try {
+          localStorage.setItem('me_card_theme', next);
+        } catch (e) {}
+      });
+
+      var saveBtn = document.getElementById('saveContactBtn');
+      saveBtn.addEventListener('click', function () {
+        var vcard = [
+          'BEGIN:VCARD',
+          'VERSION:3.0',
+          'N:Erdem;Mehmet;;;',
+          'FN:Mehmet Erdem',
+          'ORG:Now is Media',
+          'TITLE:Founder & Digital Systems Architect',
+          'EMAIL;TYPE=INTERNET:me@mehmeterdem.tr',
+          'URL:https://mehmeterdem.tr',
+          'URL:https://mehmeterdem.me',
+          'ADR;TYPE=WORK:;;Gaziantep;;;Türkiye',
+          'END:VCARD'
+        ].join('\r\n');
+        var blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'mehmet-erdem.vcf';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      });
+
+      applyLang(currentLang);
+    })();
+  </script>
+</body>
+</html>
